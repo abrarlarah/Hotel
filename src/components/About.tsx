@@ -18,8 +18,8 @@ export function About() {
               />
               <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-[#173D35] shadow-xl">
                 <HotelPicture
-                  slug="hotel-reception"
-                  alt="Warm marble and fluted timber reception lounge inside Irman Luxury Hotel"
+                  slug="hotel-exterior"
+                  alt="Illuminated exterior architectural facade of Irman Luxury Hotel at Humhama Heights, Srinagar"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>
