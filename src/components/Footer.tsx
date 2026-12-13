@@ -1,6 +1,6 @@
 import { MapPin, Phone } from 'lucide-react';
 import { HOTEL_INFO, NAV_LINKS } from '../data/hotelData';
-import { BrandMark } from './BrandMark';
+import { OfficialLogo } from './OfficialLogo';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -11,10 +11,10 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5">
-            <a href="#home" className="inline-flex items-center gap-3">
-              <BrandMark className="h-10 w-10 shrink-0" />
+            <a href="#home" className="group inline-flex flex-col items-start gap-3">
+              <OfficialLogo size="footer" className="group-hover:scale-[1.02]" />
               <div>
-                <p className="font-display text-lg font-semibold tracking-[0.14em] text-white">
+                <p className="font-display text-base font-semibold tracking-[0.14em] text-white sm:text-lg">
                   {HOTEL_INFO.name}
                 </p>
                 <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#D9BF92]">

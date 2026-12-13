@@ -4,6 +4,7 @@ import sharp from 'sharp';
 
 const SOURCE_DIR = path.resolve(process.cwd(), 'images');
 const OUTPUT_DIR = path.resolve(process.cwd(), 'public', 'images');
+const LOGO_SOURCE = path.resolve(process.cwd(), 'IRman Logo.png');
 
 const IMAGE_MANIFEST = [
   { source: 'hotel front look.jpeg', slug: 'hotel-exterior', maxWidth: 1920 },
@@ -56,6 +57,9 @@ async function optimizeAll() {
       `${item.slug}: ${(srcStat.size / 1024).toFixed(0)}KB -> WebP ${(webpStat.size / 1024).toFixed(0)}KB / JPG ${(jpgStat.size / 1024).toFixed(0)}KB`
     );
   }
+
+  await fs.copyFile(LOGO_SOURCE, path.join(OUTPUT_DIR, 'irman-logo.png'));
+  console.log('irman-logo.png copied to public/images/irman-logo.png');
 }
 
 optimizeAll().catch((err) => {

@@ -1,6 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { Phone } from 'lucide-react';
 import { HOTEL_INFO } from '../data/hotelData';
+import { OfficialLogo } from './OfficialLogo';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -25,6 +26,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (this.state.hasError) {
       return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8F6F0] px-6 text-center text-[#242424]">
+          <OfficialLogo size="page" className="mb-5" />
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#8C6E3B]">
             {HOTEL_INFO.name}
           </p>

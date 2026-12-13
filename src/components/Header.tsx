@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { HOTEL_INFO, NAV_LINKS } from '../data/hotelData';
-import { BrandMark } from './BrandMark';
+import { OfficialLogo } from './OfficialLogo';
 
 interface HeaderProps {
   onBookStay: () => void;
@@ -58,12 +58,12 @@ export function Header({ onBookStay }: HeaderProps) {
           className="group flex shrink-0 items-center gap-3 focus-visible:outline-none"
           aria-label="Irman Luxury Hotel Home"
         >
-          <BrandMark className="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:scale-105" />
-          <div className="flex flex-col whitespace-nowrap">
-            <span className="font-display text-sm font-semibold tracking-[0.14em] text-[#FFFFFF] sm:text-base xl:text-lg">
-              IRMAN LUXURY HOTEL
+          <OfficialLogo size="header" className="group-hover:scale-[1.02]" />
+          <div className="hidden flex-col border-l border-[#C5A46D]/35 pl-3 whitespace-nowrap sm:flex">
+            <span className="font-display text-xs font-semibold tracking-[0.14em] text-[#FFFFFF] xl:text-sm">
+              LUXURY HOTEL
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#D9BF92]">
+            <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-[#D9BF92]">
               Srinagar • Airport Avenue
             </span>
           </div>
