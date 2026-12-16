@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { HotelImage } from '../data/hotelData';
+import { HotelPicture } from './HotelPicture';
 
 interface LightboxProps {
   images: HotelImage[];
@@ -82,14 +83,12 @@ export function Lightbox({ images, currentIndex, onClose, onPrev, onNext }: Ligh
               )}
 
               <div className="aspect-[4/3] w-full max-w-4xl overflow-hidden rounded-sm border border-[#C5A46D]/30 bg-[#102B25] shadow-2xl">
-                <picture className="block h-full w-full">
-                  <source srcSet={`/images/${currentImage.slug}.webp`} type="image/webp" />
-                  <img
-                    src={`/images/${currentImage.slug}.jpg`}
-                    alt={currentImage.alt}
-                    className="h-full w-full object-contain bg-[#0E221D]"
-                  />
-                </picture>
+                <HotelPicture
+                  slug={currentImage.slug}
+                  alt={currentImage.alt}
+                  sizes="(min-width: 1024px) 896px, 100vw"
+                  className="h-full w-full object-contain bg-[#0E221D]"
+                />
               </div>
 
               {/* Next Arrow */}

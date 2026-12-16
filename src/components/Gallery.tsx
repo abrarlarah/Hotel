@@ -37,6 +37,17 @@ function getGridSpanClass(category: GalleryCategory, index: number, total: numbe
   return '';
 }
 
+/**
+ * Mirrors the grid: three columns from 1024px, two from 640px, otherwise one.
+ * Photos that span two columns need a correspondingly larger file.
+ */
+function getImageSizes(spanClass: string): string {
+  const desktopWidth = spanClass.includes('lg:col-span-2') ? 794 : 300;
+  const tabletWidth = spanClass.includes('sm:col-span-2') ? 608 : 292;
+
+  return `(min-width: 1280px) ${spanClass.includes('lg:col-span-2') ? 794 : 384}px, (min-width: 1024px) ${desktopWidth}px, (min-width: 640px) ${tabletWidth}px, 100vw`;
+}
+
 export function Gallery({ onOpenLightbox }: GalleryProps) {
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('All');
 
@@ -103,6 +114,9 @@ export function Gallery({ onOpenLightbox }: GalleryProps) {
         >
           {filteredImages.map((image, idx) => {
             const spanClass = getGridSpanClass(activeCategory, idx, filteredImages.length);
+            const imageSizes = isSingleItem
+              ? '(min-width: 832px) 768px, 100vw'
+              : getImageSizes(spanClass);
 
             return (
               <motion.figure
@@ -122,6 +136,7 @@ export function Gallery({ onOpenLightbox }: GalleryProps) {
                   <HotelPicture
                     slug={image.slug}
                     alt={image.alt}
+                    sizes={imageSizes}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
 

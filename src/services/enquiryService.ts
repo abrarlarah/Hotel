@@ -13,11 +13,45 @@ export type EnquiryErrors = Partial<Record<keyof EnquiryFormData, string>>;
 export type EnquirySubmissionResult =
   | { status: 'sent' }
   | { status: 'not_configured'; formattedSummary: string }
-  | { status: 'error'; message: string };
+  | { status: 'error'; code: string; message: string };
+
+export type EnquiryErrorCode =
+  | 'INVALID_SUBMISSION'
+  | 'SPAM_PROTECTION_FAILED'
+  | 'RATE_LIMITED'
+  | 'EMAIL_NOT_CONFIGURED'
+  | 'EMAIL_PROVIDER_FAILED'
+  | 'INTERNAL_ERROR';
+
+/** Error body returned by the enquiry API. */
+export interface EnquiryApiError {
+  code: EnquiryErrorCode;
+  error: string;
+}
+
+/** Server endpoint that receives enquiries (app/api/enquiry/route.ts). */
+const ENQUIRY_ENDPOINT = '/api/enquiry';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[+\d\s()-]{7,20}$/;
+const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_GUESTS = 48;
 
+/**
+ * Accepts "YYYY-MM-DD" only when it is a real calendar date, so impossible
+ * values such as 2026-02-31 or 2026-13-01 are rejected on the server too.
+ */
+export function isIsoDate(value: string): boolean {
+  if (!ISO_DATE_REGEX.test(value)) return false;
+
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+/**
+ * Runs in the browser for inline field errors and again on the server as the
+ * authoritative check, so the rules live in exactly one place.
+ */
 export function validateEnquiryForm(data: EnquiryFormData): EnquiryErrors {
   const errors: EnquiryErrors = {};
 
@@ -33,19 +67,19 @@ export function validateEnquiryForm(data: EnquiryFormData): EnquiryErrors {
     errors.email = 'Please enter a valid email address.';
   }
 
-  if (!data.checkIn) {
+  if (!isIsoDate(data.checkIn)) {
     errors.checkIn = 'Please select a check-in date.';
   }
 
-  if (!data.checkOut) {
+  if (!isIsoDate(data.checkOut)) {
     errors.checkOut = 'Please select a check-out date.';
-  } else if (data.checkIn && data.checkOut <= data.checkIn) {
+  } else if (isIsoDate(data.checkIn) && data.checkOut <= data.checkIn) {
     errors.checkOut = 'Check-out date must be after check-in date.';
   }
 
   const guestCount = Number(data.guests);
-  if (!data.guests || Number.isNaN(guestCount) || guestCount < 1) {
-    errors.guests = 'Please specify the number of guests.';
+  if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > MAX_GUESTS) {
+    errors.guests = `Please specify the number of guests (1 to ${MAX_GUESTS}).`;
   }
 
   if (!data.message.trim() || data.message.trim().length < 5) {
@@ -68,47 +102,58 @@ export function formatEnquirySummary(data: EnquiryFormData): string {
   ].join('\n');
 }
 
+export interface SubmitEnquiryOptions {
+  /** Cloudflare Turnstile token. Empty when spam protection is not configured. */
+  turnstileToken?: string;
+  /** Honeypot value. Anything other than an empty string marks the sender as a bot. */
+  website?: string;
+}
+
+const GENERIC_FAILURE_MESSAGE =
+  'We could not send your enquiry right now. Please call 0194-3518887 directly.';
+
 /**
- * Integration-ready enquiry handler.
- * Configure VITE_ENQUIRY_ENDPOINT (e.g. Formspree, Web3Forms, or hotel booking API)
- * to enable direct online submission. Never fakes a successful delivery when unconfigured.
+ * Posts the enquiry to the server, which verifies it and emails the hotel.
+ * Never reports success unless the server confirmed the email was accepted.
  */
-export async function submitEnquiry(data: EnquiryFormData): Promise<EnquirySubmissionResult> {
-  const endpoint = import.meta.env.VITE_ENQUIRY_ENDPOINT?.trim();
-
-  if (!endpoint) {
-    return {
-      status: 'not_configured',
-      formattedSummary: formatEnquirySummary(data),
-    };
-  }
-
+export async function submitEnquiry(
+  data: EnquiryFormData,
+  { turnstileToken = '', website = '' }: SubmitEnquiryOptions = {}
+): Promise<EnquirySubmissionResult> {
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(ENQUIRY_ENDPOINT, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify({
-        hotel: 'Irman Luxury Hotel',
-        _subject: `New Stay Enquiry — ${data.name.trim()} (${data.checkIn} to ${data.checkOut})`,
-        _replyto: data.email.trim(),
-        ...data,
-      }),
+      body: JSON.stringify({ ...data, website, turnstileToken }),
+      // AbortSignal.timeout is absent on older Safari, where the browser default applies.
+      signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(20_000) : undefined,
     });
 
-    if (!response.ok) {
+    const result = (await response.json().catch(() => null)) as Partial<EnquiryApiError> | null;
+
+    if (response.ok) {
+      return { status: 'sent' };
+    }
+
+    if (result?.code === 'EMAIL_NOT_CONFIGURED') {
       return {
-        status: 'error',
-        message: 'We could not send your enquiry right now. Please call 0194-3518887 directly.',
+        status: 'not_configured',
+        formattedSummary: formatEnquirySummary(data),
       };
     }
 
-    return { status: 'sent' };
+    return {
+      status: 'error',
+      code: result?.code ?? 'SUBMISSION_FAILED',
+      message: result?.error || GENERIC_FAILURE_MESSAGE,
+    };
   } catch {
     return {
       status: 'error',
+      code: 'NETWORK_ERROR',
       message: 'Network error while submitting your enquiry. Please call 0194-3518887 directly.',
     };
   }

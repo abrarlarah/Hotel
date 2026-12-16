@@ -37,6 +37,7 @@ export function Rooms({ onEnquireRooms, onInspectPhoto }: RoomsProps) {
                   <HotelPicture
                     slug={card.imageSlug}
                     alt={card.alt}
+                    sizes="(min-width: 1280px) 384px, (min-width: 1024px) 300px, (min-width: 768px) 344px, 100vw"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <button
