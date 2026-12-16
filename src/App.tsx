@@ -74,7 +74,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F8F6F0] text-[#242424]">
+      <div className="min-h-screen overflow-x-clip bg-[#F8F6F0] text-[#242424]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-sm focus:bg-[#173D35] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
