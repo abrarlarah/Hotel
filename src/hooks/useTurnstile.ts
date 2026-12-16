@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { HOTEL_INFO } from '../data/hotelData';
+import { isTurnstileDisabled } from '../services/enquiryService';
 
 const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 const SCRIPT_MARKER = 'data-turnstile-script';
@@ -27,7 +28,10 @@ declare global {
   }
 }
 
-export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+// With the captcha switched off there is no site key, so nothing renders and nothing is asked of the visitor.
+export const TURNSTILE_SITE_KEY = isTurnstileDisabled()
+  ? undefined
+  : process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 /**
  * Renders the Cloudflare Turnstile challenge inside `containerRef`, the same

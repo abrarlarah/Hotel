@@ -1,10 +1,12 @@
+import { isTurnstileDisabled } from '@/services/enquiryService';
+
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const MAX_TOKEN_LENGTH = 4096;
 
 export interface TurnstileVerification {
   ok: boolean;
   /** Why the check failed or was skipped. */
-  reason: 'passed' | 'not_configured' | 'missing_token' | 'rejected' | 'unavailable';
+  reason: 'passed' | 'disabled' | 'not_configured' | 'missing_token' | 'rejected' | 'unavailable';
 }
 
 interface SiteverifyResponse {
@@ -17,10 +19,16 @@ interface SiteverifyResponse {
  *
  * Optional, matching the NxaCraft website: when TURNSTILE_SECRET_KEY is not set
  * the check is skipped and the form relies on rate limiting and the honeypot.
- * Once the key is set a missing or invalid token is always rejected, including
- * when Cloudflare cannot be reached, so an outage cannot open the form to bots.
+ * NEXT_PUBLIC_TURNSTILE_ENABLED=false switches the whole captcha off, on both
+ * the browser and the server. Once the key is set and the captcha is on, a
+ * missing or invalid token is always rejected, including when Cloudflare cannot
+ * be reached, so an outage cannot open the form to bots.
  */
 export async function verifyTurnstileToken(token: string, clientIp: string): Promise<TurnstileVerification> {
+  if (isTurnstileDisabled()) {
+    return { ok: true, reason: 'disabled' };
+  }
+
   const secretKey = process.env.TURNSTILE_SECRET_KEY?.trim();
 
   if (!secretKey) {

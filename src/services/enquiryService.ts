@@ -32,6 +32,17 @@ export interface EnquiryApiError {
 /** Server endpoint that receives enquiries (app/api/enquiry/route.ts). */
 const ENQUIRY_ENDPOINT = '/api/enquiry';
 
+/**
+ * One switch for the captcha, read by both the browser and the server.
+ *
+ * Set NEXT_PUBLIC_TURNSTILE_ENABLED=false to switch the captcha off completely,
+ * for example to test on a hostname the Turnstile widget does not cover yet.
+ * Leave it unset to keep the captcha on whenever both keys are configured.
+ */
+export function isTurnstileDisabled(): boolean {
+  return /^(false|0|off|no)$/i.test(process.env.NEXT_PUBLIC_TURNSTILE_ENABLED ?? '');
+}
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[+\d\s()-]{7,20}$/;
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;

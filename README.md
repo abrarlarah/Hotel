@@ -85,6 +85,16 @@ Create a widget at https://dash.cloudflare.com/?to=/:account/turnstile for the s
 
 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is compiled into the page, so a rebuild is needed after changing it.
 
+#### Switching the captcha off
+
+```bash
+NEXT_PUBLIC_TURNSTILE_ENABLED=false
+```
+
+One variable, read by both the browser and the server. Set to `false` and the challenge is neither shown nor verified, which is useful when testing on a hostname the widget does not cover yet, such as `localhost` or a Netlify preview URL. The form still has rate limiting and the honeypot.
+
+Leave it unset to keep the captcha on whenever both keys are set. On Netlify you can set the variable for the "Deploy Previews" context only, so previews run without the captcha while production keeps it. It is compiled into the page, so changing it needs a rebuild.
+
 ### Rate limiting
 
 | Limit | Allowance | Purpose |
