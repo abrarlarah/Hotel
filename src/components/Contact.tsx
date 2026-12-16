@@ -127,12 +127,11 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
             Reservations &amp; Direct Enquiries
           </p>
           <h2 className="mt-3 font-display text-3xl font-medium leading-[1.18] text-[#173D35] sm:text-4xl lg:text-[2.75rem]">
-            We Would Love to Welcome You.
+            Plan Your Stay With Us
           </h2>
           <div className="mx-auto mt-5 h-[1px] w-16 bg-[#C5A46D]" aria-hidden="true" />
           <p className="mt-5 text-base leading-relaxed text-[#52524E] sm:text-lg">
-            Reach out to check room availability across our 24 premium guest rooms or speak directly
-            with our front desk team in Srinagar.
+            Experience comfort, convenience and warm hospitality at Irman Luxury Hotel.
           </p>
         </Reveal>
 
@@ -498,13 +497,13 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
                     <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#8C6E3B]" aria-hidden="true" />
                     <div className="flex-1">
                       <p className="font-semibold text-[#173D35]">
-                        Online Form Endpoint Not Connected Yet
+                        Administrator Email Endpoint Not Connected Yet
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-[#52524E]">
-                        Your details have been validated, and this form is ready for backend/email
-                        integration via <code className="rounded bg-[#F8F6F0] px-1 py-0.5 text-[11px]">VITE_ENQUIRY_ENDPOINT</code>.
-                        To confirm room availability immediately, please call our front desk or copy
-                        your prepared enquiry summary below.
+                        Your enquiry is validated and ready to route directly to the Administrator&apos;s
+                        Gmail once <code className="rounded bg-[#F8F6F0] px-1 py-0.5 text-[11px]">VITE_ENQUIRY_ENDPOINT</code> is
+                        connected (for example via FormSubmit, Formspree, or Web3Forms). To confirm
+                        availability right now, call our front desk or copy your prepared summary below.
                       </p>
 
                       <pre className="mt-3 overflow-x-auto rounded-sm border border-[#C5A46D]/30 bg-[#F8F6F0] p-3 text-xs leading-relaxed text-[#242424]">

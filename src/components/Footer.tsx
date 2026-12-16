@@ -12,7 +12,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-5">
             <a href="#home" className="group inline-flex flex-col items-start gap-3">
-              <OfficialLogo size="footer" className="group-hover:scale-[1.02]" />
+              <OfficialLogo variant="light" size="footer" className="group-hover:scale-[1.02]" />
               <div>
                 <p className="font-display text-base font-semibold tracking-[0.14em] text-white sm:text-lg">
                   {HOTEL_INFO.name}

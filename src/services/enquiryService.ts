@@ -92,6 +92,8 @@ export async function submitEnquiry(data: EnquiryFormData): Promise<EnquirySubmi
       },
       body: JSON.stringify({
         hotel: 'Irman Luxury Hotel',
+        _subject: `New Stay Enquiry — ${data.name.trim()} (${data.checkIn} to ${data.checkOut})`,
+        _replyto: data.email.trim(),
         ...data,
       }),
     });

@@ -44,10 +44,10 @@ export function Amenities() {
         {/* Heading */}
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8C6E3B]">
-            Facilities &amp; Amenities
+            Everything You Need for a Comfortable Stay
           </p>
           <h2 className="mt-3 font-display text-3xl font-medium leading-[1.18] text-[#173D35] sm:text-4xl lg:text-[2.75rem]">
-            Everything You Need for a Comfortable Stay.
+            Hotel Facilities &amp; Amenities
           </h2>
           <div className="mx-auto mt-5 h-[1px] w-16 bg-[#C5A46D]" aria-hidden="true" />
           <p className="mt-5 text-base leading-relaxed text-[#52524E] sm:text-lg">

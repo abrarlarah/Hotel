@@ -15,16 +15,15 @@ export function Rooms({ onEnquireRooms, onInspectPhoto }: RoomsProps) {
         {/* Section Header */}
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8C6E3B]">
-            Accommodation • {HOTEL_INFO.totalRooms} Guest Rooms
+            {HOTEL_INFO.totalRooms} Premium Rooms
           </p>
           <h2 className="mt-3 font-display text-3xl font-medium leading-[1.18] text-[#173D35] sm:text-4xl lg:text-[2.75rem]">
-            Discover Your Comfort.
+            Experience Comfort &amp; Convenience
           </h2>
           <div className="mx-auto mt-5 h-[1px] w-16 bg-[#C5A46D]" aria-hidden="true" />
           <p className="mt-5 text-base leading-relaxed text-[#52524E] sm:text-lg">
-            Irman Luxury Hotel features {HOTEL_INFO.totalRooms} premium guest rooms designed for calm,
-            comfortable accommodation in Srinagar — ideal for business travel, leisure stays, or restful
-            airport transit.
+            Enjoy a relaxing stay in our well-appointed rooms, designed to provide comfort and
+            convenience.
           </p>
         </Reveal>
 

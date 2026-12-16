@@ -14,13 +14,17 @@ export function Location() {
                 Location &amp; Connectivity
               </p>
               <h2 className="mt-3 font-display text-3xl font-medium leading-[1.18] text-[#173D35] sm:text-4xl">
-                Perfectly Located for Your Journey.
+                The Perfect Location
               </h2>
               <div className="mt-5 h-[1px] w-14 bg-[#C5A46D]" aria-hidden="true" />
 
               <p className="mt-6 text-base leading-relaxed text-[#242424]/90">
-                Situated right off Airport Avenue in Humhama, Irman Luxury Hotel offers immediate
-                convenience for flights arriving into or departing from Srinagar.
+                Located at Humhama Heights, Airport Avenue, Budgam, Irman Luxury Hotel offers
+                exceptional accessibility for travellers arriving at or departing from Srinagar
+                International Airport.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[#52524E]">
+                Enjoy a hassle-free stay with convenient access to the airport and surrounding areas.
               </p>
 
               {/* Address Card */}

@@ -1,39 +1,36 @@
 interface OfficialLogoProps {
+  variant?: 'dark' | 'light';
   size?: 'header' | 'footer' | 'page';
   className?: string;
 }
 
 /**
- * Displays the official Irman Luxury logo inside a crisp warm-white architectural plaque
- * so the dark navy wordmark and maple leaf motif remain high-contrast on dark forest backgrounds.
+ * Displays the official transparent Irman Luxury logo without any rectangular background box.
+ * - 'dark': Original navy + chinar leaf transparent PNG for light/ivory surfaces.
+ * - 'light': Warm ivory + chinar leaf transparent PNG for deep forest green surfaces.
  */
-export function OfficialLogo({ size = 'header', className = '' }: OfficialLogoProps) {
-  const sizeStyles =
-    size === 'footer'
-      ? 'px-4 py-2.5 shadow-md'
-      : size === 'page'
-        ? 'px-4 py-2.5 shadow-sm'
-        : 'px-2.5 py-1 shadow-sm';
+export function OfficialLogo({
+  variant = 'dark',
+  size = 'header',
+  className = '',
+}: OfficialLogoProps) {
+  const src = variant === 'light' ? '/images/irman-logo-light.png' : '/images/irman-logo.png';
 
   const imgHeight =
     size === 'footer'
-      ? 'h-12 sm:h-14'
+      ? 'h-14 sm:h-16'
       : size === 'page'
-        ? 'h-12'
-        : 'h-8 sm:h-9';
+        ? 'h-14'
+        : 'h-10 sm:h-11';
 
   return (
-    <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-sm border border-[#C5A46D]/60 bg-white transition-transform duration-300 ${sizeStyles} ${className}`}
-    >
-      <img
-        src="/images/irman-logo.png"
-        alt="Irman Luxury Hotel official logo"
-        width={747}
-        height={311}
-        decoding="async"
-        className={`${imgHeight} w-auto object-contain`}
-      />
-    </span>
+    <img
+      src={src}
+      alt="Irman Luxury Hotel official logo"
+      width={684}
+      height={267}
+      decoding="async"
+      className={`${imgHeight} w-auto shrink-0 object-contain transition-transform duration-300 ${className}`}
+    />
   );
 }

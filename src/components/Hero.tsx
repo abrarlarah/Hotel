@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, MapPin } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { HOTEL_INFO } from '../data/hotelData';
 import { HotelPicture } from './HotelPicture';
 
@@ -52,12 +52,6 @@ export function Hero({ onContactClick }: HeroProps) {
           <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-[#F8F6F0]/90 sm:text-lg md:text-xl">
             Experience comfort, convenience and warm hospitality in the heart of Srinagar.
           </p>
-
-          {/* Subtle Location Highlight Pill */}
-          <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#C5A46D]/45 bg-[#102B25]/75 px-4 py-2 text-xs font-medium tracking-wide text-[#F8F6F0] backdrop-blur-sm sm:text-sm">
-            <MapPin className="h-4 w-4 shrink-0 text-[#C5A46D]" aria-hidden="true" />
-            <span>{HOTEL_INFO.airportHighlightShort}</span>
-          </div>
 
           {/* Primary & Secondary CTAs */}
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
