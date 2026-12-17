@@ -13,8 +13,9 @@
   --color-charcoal-muted: #52524E;
   --color-white: #FFFFFF;
 
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Self-hosted by next/font in app/layout.tsx and exposed as CSS variables */
+  --font-serif: var(--font-playfair), Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {
@@ -43,4 +44,16 @@
 /* Custom subtle editorial utility touches */
 .hairline-gold {
   background: linear-gradient(90deg, transparent 0%, #C5A46D 20%, #C5A46D 80%, transparent 100%);
+}
+
+/*
+ * Netlify adds a "Powered by Netlify" badge to public projects on its Free plan
+ * by injecting an iframe (#nl-badge-frame) into every page. Hide it for all
+ * visitors. This is unofficial: if Netlify renames those elements the badge
+ * comes back. The supported way to remove it is the badge setting on a paid
+ * Netlify plan, after which this rule can be deleted.
+ */
+#nl-badge,
+#nl-badge-frame {
+  display: none !important;
 }

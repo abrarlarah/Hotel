@@ -11,7 +11,7 @@ interface HeaderProps {
 export function Header({ onBookStay }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const headerRef = useRef<HTMLElement | null>(null);
+  const headerBarRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,7 +42,10 @@ export function Header({ onBookStay }: HeaderProps) {
     const targetEl = document.getElementById(targetId);
     if (!targetEl) return;
 
-    const headerHeight = headerRef.current?.offsetHeight ?? 68;
+    // Measure only the top bar. The closing drawer stays inside <header> while it
+    // fades out, so measuring the whole header would count it and leave every
+    // section roughly 500px below where it should be.
+    const headerHeight = headerBarRef.current?.offsetHeight ?? 68;
     const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - headerHeight);
     window.scrollTo({ top, behavior: 'smooth' });
   };
@@ -66,14 +69,16 @@ export function Header({ onBookStay }: HeaderProps) {
 
   return (
     <header
-      ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F8F6F0] transition-shadow duration-300 ${
         scrolled || mobileOpen
           ? 'border-[#C5A46D]/40 shadow-md'
           : 'border-[#C5A46D]/25'
       }`}
     >
-      <div className="relative z-50 mx-auto flex max-w-7xl items-center justify-between bg-[#F8F6F0] px-4 py-2.5 sm:px-6 lg:px-8">
+      <div
+        ref={headerBarRef}
+        className="relative z-50 mx-auto flex max-w-7xl items-center justify-between bg-[#F8F6F0] px-4 py-2.5 sm:px-6 lg:px-8"
+      >
         {/* Brand Identity (Transparent Official Logo on Warm Ivory) */}
         <a
           href="#home"

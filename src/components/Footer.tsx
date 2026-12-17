@@ -1,9 +1,14 @@
 import { MapPin, Phone } from 'lucide-react';
 import { HOTEL_INFO, NAV_LINKS } from '../data/hotelData';
+import { useClientOnlyValue } from '../hooks/useClientOnlyValue';
 import { OfficialLogo } from './OfficialLogo';
 
+/** Inlined at build time by next.config.ts, so the static HTML and first client render agree. */
+const BUILD_YEAR = Number(process.env.NEXT_PUBLIC_BUILD_YEAR) || new Date().getFullYear();
+
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  // Corrected on the client if the site is still running from a build made in a previous year.
+  const currentYear = useClientOnlyValue(() => new Date().getFullYear(), BUILD_YEAR);
 
   return (
     <footer className="border-t border-[#C5A46D]/35 bg-[#102B25] text-[#F8F6F0]">
