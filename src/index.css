@@ -45,3 +45,15 @@
 .hairline-gold {
   background: linear-gradient(90deg, transparent 0%, #C5A46D 20%, #C5A46D 80%, transparent 100%);
 }
+
+/*
+ * Netlify adds a "Powered by Netlify" badge to public projects on its Free plan
+ * by injecting an iframe (#nl-badge-frame) into every page. Hide it for all
+ * visitors. This is unofficial: if Netlify renames those elements the badge
+ * comes back. The supported way to remove it is the badge setting on a paid
+ * Netlify plan, after which this rule can be deleted.
+ */
+#nl-badge,
+#nl-badge-frame {
+  display: none !important;
+}

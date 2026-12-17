@@ -134,3 +134,7 @@ The image optimizer only accepts files under `/images/` (`images.localPatterns` 
 ## Deploying
 
 The repository includes `vercel.json` with the Next.js framework preset. Add the environment variables above in the hosting dashboard, then deploy. If the project was originally created with the Vite preset, switch its framework preset to Next.js and clear any custom output directory.
+
+### Netlify's "Powered by Netlify" badge
+
+Netlify injects this badge into public projects on its Free plan that were created on or after 19 August 2026. `src/index.css` hides it for all visitors with a stylesheet rule. That is an unofficial workaround: if Netlify changes the badge's element ids, it will reappear. The supported way to remove it is Project configuration → General → "Powered by Netlify badge", which is locked on the Free plan and available on Personal and Pro.
