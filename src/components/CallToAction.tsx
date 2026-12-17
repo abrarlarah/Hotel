@@ -18,6 +18,7 @@ export function CallToAction({ onEnquireClick }: CallToActionProps) {
         <HotelPicture
           slug="room-snow-vista"
           alt="Warmly illuminated guest room overlooking snow-dusted Kashmir pines at Irman Luxury Hotel"
+          sizes="100vw"
           className="h-full w-full object-cover object-center"
         />
         <div
