@@ -20,6 +20,7 @@ export function About() {
                 <HotelPicture
                   slug="hotel-exterior"
                   alt="Illuminated exterior architectural facade of Irman Luxury Hotel at Humhama Heights, Srinagar"
+                  sizes="(min-width: 576px) 576px, 100vw"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>

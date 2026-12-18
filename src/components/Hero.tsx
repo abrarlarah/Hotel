@@ -19,6 +19,7 @@ export function Hero({ onContactClick }: HeroProps) {
           slug="hotel-exterior"
           alt="Illuminated dusk facade of Irman Luxury Hotel at Humhama Heights, Srinagar"
           priority
+          sizes="100vw"
           className="h-full w-full object-cover object-center scale-[1.01]"
         />
         {/* Layered Editorial Scrim for Optimal Contrast While Preserving Portico Detail */}
