@@ -1,4 +1,6 @@
-import { useEffect, useState, type FormEvent, type RefObject } from 'react';
+'use client';
+
+import { useRef, useState, type FormEvent, type RefObject } from 'react';
 import {
   AlertCircle,
   Building2,
@@ -12,6 +14,8 @@ import {
   Send,
 } from 'lucide-react';
 import { HOTEL_INFO } from '../data/hotelData';
+import { useClientOnlyValue } from '../hooks/useClientOnlyValue';
+import { TURNSTILE_SITE_KEY, useTurnstile } from '../hooks/useTurnstile';
 import {
   submitEnquiry,
   validateEnquiryForm,
@@ -26,6 +30,16 @@ interface ContactProps {
   nameInputRef: RefObject<HTMLInputElement | null>;
 }
 
+const EMPTY_FORM: EnquiryFormData = {
+  name: '',
+  phone: '',
+  email: '',
+  checkIn: '',
+  checkOut: '',
+  guests: '2',
+  message: '',
+};
+
 const getTodayISO = () => {
   const now = new Date();
   const y = now.getFullYear();
@@ -35,24 +49,27 @@ const getTodayISO = () => {
 };
 
 export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
-  const todayISO = getTodayISO();
-
-  const [formData, setFormData] = useState<EnquiryFormData>({
-    name: '',
-    phone: '',
-    email: '',
-    checkIn: '',
-    checkOut: '',
-    guests: '2',
-    message: '',
-  });
-
+  const [formData, setFormData] = useState<EnquiryFormData>(EMPTY_FORM);
+  // Hidden honeypot. Stays empty for people; bots that fill every field are discarded silently.
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<EnquirySubmissionResult | null>(null);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
+  // Follows the visitor's own calendar rather than the date the page was built on.
+  const todayISO = useClientOnlyValue(getTodayISO, '');
+
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstile = useTurnstile(TURNSTILE_SITE_KEY, turnstileContainerRef);
+  const spamProtectionEnabled = Boolean(TURNSTILE_SITE_KEY);
+  // Set only when the visitor tries to submit before passing the security check.
+  const [captchaPrompt, setCaptchaPrompt] = useState(false);
+
+  // A new "Enquire about…" click elsewhere on the page replaces the message.
+  const [appliedPrefill, setAppliedPrefill] = useState(prefilledMessage);
+  if (appliedPrefill !== prefilledMessage) {
+    setAppliedPrefill(prefilledMessage);
     if (prefilledMessage) {
       setFormData((prev) => ({
         ...prev,
@@ -60,7 +77,7 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
       }));
       setErrors((prev) => ({ ...prev, message: undefined }));
     }
-  }, [prefilledMessage]);
+  }
 
   const handleFieldChange = (field: keyof EnquiryFormData, value: string) => {
     setFormData((prev) => {
@@ -80,6 +97,12 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (spamProtectionEnabled && !turnstile.token) {
+      setCaptchaPrompt(true);
+      return;
+    }
+
     const validationErrors = validateEnquiryForm(formData);
     setErrors(validationErrors);
 
@@ -88,20 +111,20 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
     }
 
     setSubmitting(true);
-    const submissionResult = await submitEnquiry(formData);
+
+    // The token is single use, so the challenge runs again whatever the outcome.
+    const submissionResult = await submitEnquiry(formData, {
+      turnstileToken: turnstile.token,
+      website: honeypot,
+    });
+
+    turnstile.reset();
     setSubmitting(false);
     setResult(submissionResult);
 
     if (submissionResult.status === 'sent') {
-      setFormData({
-        name: '',
-        phone: '',
-        email: '',
-        checkIn: '',
-        checkOut: '',
-        guests: '2',
-        message: '',
-      });
+      setFormData(EMPTY_FORM);
+      setHoneypot('');
     }
   };
 
@@ -117,6 +140,22 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
 
   const inputBaseClass =
     'mt-1.5 w-full rounded-sm border bg-white px-4 py-3 text-sm text-[#242424] placeholder:text-[#52524E]/60 transition-colors focus:outline-none focus:ring-1';
+  const inputStateClass = (hasError: string | undefined) =>
+    hasError
+      ? 'border-red-600 focus:border-red-600 focus:ring-red-600'
+      : 'border-[#C5A46D]/45 focus:border-[#173D35] focus:ring-[#173D35]';
+
+  const fieldError = (field: keyof EnquiryFormData, id: string) =>
+    errors[field] ? (
+      <p id={id} className="mt-1.5 flex items-center gap-1 text-xs text-red-700">
+        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span>{errors[field]}</span>
+      </p>
+    ) : null;
+
+  const captchaError =
+    turnstile.error ||
+    (captchaPrompt && !turnstile.token ? 'Please complete the security check before sending.' : '');
 
   return (
     <section id="contact" className="bg-white py-20 md:py-28 lg:py-32">
@@ -234,10 +273,27 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
                 Stay &amp; Room Availability Enquiry
               </h3>
               <p className="mt-1.5 text-sm text-[#52524E]">
-                Share your dates and guest requirements below to prepare your stay enquiry.
+                Share your dates and guest requirements below to send your stay enquiry.
               </p>
 
-              <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="relative mt-7 space-y-5">
+                {/* Honeypot: visually hidden, skipped by keyboard and screen readers */}
+                <p
+                  className="absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+                  aria-hidden="true"
+                >
+                  <label htmlFor="enquiry-website">Leave this field empty</label>
+                  <input
+                    id="enquiry-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </p>
+
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   {/* Name */}
                   <div>
@@ -255,18 +311,9 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
                       placeholder="Your full name"
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'error-name' : undefined}
-                      className={`${inputBaseClass} ${
-                        errors.name
-                          ? 'border-red-600 focus:border-red-600 focus:ring-red-600'
-                          : 'border-[#C5A46D]/45 focus:border-[#173D35] focus:ring-[#173D35]'
-                      }`}
+                      className={`${inputBaseClass} ${inputStateClass(errors.name)}`}
                     />
-                    {errors.name && (
-                      <p id="error-name" className="mt-1.5 flex items-center gap-1 text-xs text-red-700">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.name}</span>
-                      </p>
-                    )}
+                    {fieldError('name', 'error-name')}
                   </div>
 
                   {/* Phone Number */}
@@ -284,18 +331,9 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
                       placeholder="e.g. +91 98XXXXXXXX"
                       aria-invalid={Boolean(errors.phone)}
                       aria-describedby={errors.phone ? 'error-phone' : undefined}
-                      className={`${inputBaseClass} ${
-                        errors.phone
-                          ? 'border-red-600 focus:border-red-600 focus:ring-red-600'
-                          : 'border-[#C5A46D]/45 focus:border-[#173D35] focus:ring-[#173D35]'
-                      }`}
+                      className={`${inputBaseClass} ${inputStateClass(errors.phone)}`}
                     />
-                    {errors.phone && (
-                      <p id="error-phone" className="mt-1.5 flex items-center gap-1 text-xs text-red-700">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.phone}</span>
-                      </p>
-                    )}
+                    {fieldError('phone', 'error-phone')}
                   </div>
                 </div>
 
@@ -315,18 +353,9 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
                       placeholder="you@example.com"
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'error-email' : undefined}
-                      className={`${inputBaseClass} ${
-                        errors.email
-                          ? 'border-red-600 focus:border-red-600 focus:ring-red-600'
-                          : 'border-[#C5A46D]/45 focus:border-[#173D35] focus:ring-[#173D35]'
-                      }`}
+                      className={`${inputBaseClass} ${inputStateClass(errors.email)}`}
                     />
-                    {errors.email && (
-                      <p id="error-email" className="mt-1.5 flex items-center gap-1 text-xs text-red-700">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.email}</span>
-                      </p>
-                    )}
+                    {fieldError('email', 'error-email')}
                   </div>
 
                   <div>
@@ -343,18 +372,9 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
                       onChange={(e) => handleFieldChange('guests', e.target.value)}
                       aria-invalid={Boolean(errors.guests)}
                       aria-describedby={errors.guests ? 'error-guests' : undefined}
-                      className={`${inputBaseClass} ${
-                        errors.guests
-                          ? 'border-red-600 focus:border-red-600 focus:ring-red-600'
-                          : 'border-[#C5A46D]/45 focus:border-[#173D35] focus:ring-[#173D35]'
-                      }`}
+                      className={`${inputBaseClass} ${inputStateClass(errors.guests)}`}
                     />
-                    {errors.guests && (
-                      <p id="error-guests" className="mt-1.5 flex items-center gap-1 text-xs text-red-700">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.guests}</span>
-                      </p>
-                    )}
+                    {fieldError('guests', 'error-guests')}
                   </div>
                 </div>
 
@@ -368,23 +388,14 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
                       id="enquiry-checkin"
                       type="date"
                       name="checkIn"
-                      min={todayISO}
+                      min={todayISO || undefined}
                       value={formData.checkIn}
                       onChange={(e) => handleFieldChange('checkIn', e.target.value)}
                       aria-invalid={Boolean(errors.checkIn)}
                       aria-describedby={errors.checkIn ? 'error-checkin' : undefined}
-                      className={`${inputBaseClass} ${
-                        errors.checkIn
-                          ? 'border-red-600 focus:border-red-600 focus:ring-red-600'
-                          : 'border-[#C5A46D]/45 focus:border-[#173D35] focus:ring-[#173D35]'
-                      }`}
+                      className={`${inputBaseClass} ${inputStateClass(errors.checkIn)}`}
                     />
-                    {errors.checkIn && (
-                      <p id="error-checkin" className="mt-1.5 flex items-center gap-1 text-xs text-red-700">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.checkIn}</span>
-                      </p>
-                    )}
+                    {fieldError('checkIn', 'error-checkin')}
                   </div>
 
                   <div>
@@ -395,23 +406,14 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
                       id="enquiry-checkout"
                       type="date"
                       name="checkOut"
-                      min={formData.checkIn || todayISO}
+                      min={formData.checkIn || todayISO || undefined}
                       value={formData.checkOut}
                       onChange={(e) => handleFieldChange('checkOut', e.target.value)}
                       aria-invalid={Boolean(errors.checkOut)}
                       aria-describedby={errors.checkOut ? 'error-checkout' : undefined}
-                      className={`${inputBaseClass} ${
-                        errors.checkOut
-                          ? 'border-red-600 focus:border-red-600 focus:ring-red-600'
-                          : 'border-[#C5A46D]/45 focus:border-[#173D35] focus:ring-[#173D35]'
-                      }`}
+                      className={`${inputBaseClass} ${inputStateClass(errors.checkOut)}`}
                     />
-                    {errors.checkOut && (
-                      <p id="error-checkout" className="mt-1.5 flex items-center gap-1 text-xs text-red-700">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{errors.checkOut}</span>
-                      </p>
-                    )}
+                    {fieldError('checkOut', 'error-checkout')}
                   </div>
                 </div>
 
@@ -424,24 +426,32 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
                     id="enquiry-message"
                     name="message"
                     rows={4}
+                    maxLength={2000}
                     value={formData.message}
                     onChange={(e) => handleFieldChange('message', e.target.value)}
                     placeholder="Please share room availability questions, arrival timing, or stay notes..."
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'error-message' : undefined}
-                    className={`${inputBaseClass} resize-y ${
-                      errors.message
-                        ? 'border-red-600 focus:border-red-600 focus:ring-red-600'
-                        : 'border-[#C5A46D]/45 focus:border-[#173D35] focus:ring-[#173D35]'
-                    }`}
+                    className={`${inputBaseClass} resize-y ${inputStateClass(errors.message)}`}
                   />
-                  {errors.message && (
-                    <p id="error-message" className="mt-1.5 flex items-center gap-1 text-xs text-red-700">
-                      <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>{errors.message}</span>
-                    </p>
-                  )}
+                  {fieldError('message', 'error-message')}
                 </div>
+
+                {/* Cloudflare Turnstile spam protection */}
+                {spamProtectionEnabled && (
+                  <div>
+                    <div
+                      ref={turnstileContainerRef}
+                      className="flex min-h-[65px] items-center"
+                    />
+                    {captchaError && (
+                      <p className="mt-2 flex items-center gap-1.5 text-xs text-red-700" role="alert">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>{captchaError}</span>
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 {/* Submit Button */}
                 <button
@@ -497,13 +507,11 @@ export function Contact({ prefilledMessage, nameInputRef }: ContactProps) {
                     <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#8C6E3B]" aria-hidden="true" />
                     <div className="flex-1">
                       <p className="font-semibold text-[#173D35]">
-                        Administrator Email Endpoint Not Connected Yet
+                        Online Submission Is Unavailable Right Now
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-[#52524E]">
-                        Your enquiry is validated and ready to route directly to the Administrator&apos;s
-                        Gmail once <code className="rounded bg-[#F8F6F0] px-1 py-0.5 text-[11px]">VITE_ENQUIRY_ENDPOINT</code> is
-                        connected (for example via FormSubmit, Formspree, or Web3Forms). To confirm
-                        availability right now, call our front desk or copy your prepared summary below.
+                        We could not send your enquiry automatically. To confirm availability right
+                        now, call our front desk or copy your prepared summary below.
                       </p>
 
                       <pre className="mt-3 overflow-x-auto rounded-sm border border-[#C5A46D]/30 bg-[#F8F6F0] p-3 text-xs leading-relaxed text-[#242424]">

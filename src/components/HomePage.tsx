@@ -1,24 +1,26 @@
+'use client';
+
 import { useCallback, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { About } from './components/About';
-import { Amenities } from './components/Amenities';
-import { CallToAction } from './components/CallToAction';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
-import { Gallery } from './components/Gallery';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { Lightbox } from './components/Lightbox';
-import { Location } from './components/Location';
-import { Rooms } from './components/Rooms';
-import { HOTEL_GALLERY_IMAGES, type HotelImage } from './data/hotelData';
+import { About } from './About';
+import { Amenities } from './Amenities';
+import { CallToAction } from './CallToAction';
+import { Contact } from './Contact';
+import { Footer } from './Footer';
+import { Gallery } from './Gallery';
+import { Header } from './Header';
+import { Hero } from './Hero';
+import { Lightbox } from './Lightbox';
+import { Location } from './Location';
+import { Rooms } from './Rooms';
+import { HOTEL_GALLERY_IMAGES, type HotelImage } from '../data/hotelData';
 
 interface LightboxState {
   images: HotelImage[];
   index: number;
 }
 
-export function App() {
+export function HomePage() {
   const [lightboxState, setLightboxState] = useState<LightboxState | null>(null);
   const [prefilledMessage, setPrefilledMessage] = useState('');
   const contactNameRef = useRef<HTMLInputElement | null>(null);
@@ -111,5 +113,3 @@ export function App() {
     </MotionConfig>
   );
 }
-
-export default App;
