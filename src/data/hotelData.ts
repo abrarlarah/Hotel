@@ -18,6 +18,23 @@ export interface RoomShowcaseCard {
   alt: string;
 }
 
+export interface GuestReview {
+  id: string;
+  author: string;
+  reviewerMeta: string;
+  avatarSrc?: string;
+  rating: number;
+  relativeDate: string;
+  stayContext?: string;
+  text: string;
+  categoryRatings?: {
+    rooms?: number;
+    service?: number;
+    location?: number;
+  };
+  highlights?: string[];
+}
+
 export interface AmenityItem {
   id: number;
   title: string;
@@ -47,11 +64,14 @@ export const HOTEL_INFO = {
   telephoneDisplay: '0194-3518887',
   telephoneHref: 'tel:+911943518887',
   totalRooms: 24,
-  // Verified street address query; can be replaced with an exact Google Maps Place pin URL if provided.
+  coordinates: {
+    latitude: 34.0160821114719,
+    longitude: 74.76775004860119,
+  },
   googleMapsDirectionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Humhama+Heights,+Airport+Avenue,+Budgam,+Jammu+%26+Kashmir,+India',
+    'https://www.google.com/maps/search/?api=1&query=34.0160821114719,74.76775004860119',
   googleMapsEmbedUrl:
-    'https://maps.google.com/maps?q=Humhama+Heights,+Airport+Avenue,+Budgam,+Jammu+%26+Kashmir,+India&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    'https://maps.google.com/maps?q=34.0160821114719,74.76775004860119&t=&z=16&ie=UTF8&iwloc=&output=embed',
   descriptionParagraphs: [
     'Welcome to Irman Luxury Hotel, your comfortable and convenient destination in Srinagar, Jammu & Kashmir.',
     "Strategically located at Humhama Heights, Airport Avenue, just 5 minutes' walking distance from Srinagar International Airport, our hotel offers the perfect blend of comfort, convenience and hospitality.",
@@ -72,52 +92,58 @@ export const NAV_LINKS = [
   { label: 'Rooms & Suites', href: '#rooms' },
   { label: 'Facilities', href: '#facilities' },
   { label: 'Gallery', href: '#gallery' },
+  { label: 'Reviews', href: '#reviews' },
   { label: 'Location', href: '#location' },
   { label: 'Contact', href: '#contact' },
 ] as const;
 
 export const ROOM_SHOWCASE_CARDS: RoomShowcaseCard[] = [
   {
-    id: 'room-view-pine',
-    title: 'Premium Room',
-    perspectiveLabel: 'Scenic Window & Seating View',
+    id: 'room-noor',
+    title: 'Noor Room',
+    perspectiveLabel: 'Inspired by Light • King Room',
     description:
-      'Thoughtfully designed guest accommodation featuring generous natural daylight, a quiet seating corner, work desk, and essential modern amenities for a restful Srinagar stay.',
+      'Inspired by the Arabic word Noor, meaning light, these rooms offer a warm, welcoming and comfortable stay. Featuring elegant interiors, a plush king-size bed, ambient lighting and a cosy seating arrangement, Noor Rooms are designed for guests who appreciate simplicity with a touch of luxury.',
     highlights: [
-      'Comfortable accommodation',
-      'Essential modern guest amenities',
-      'Central heating & complimentary Wi-Fi',
+      'Elegant interiors',
+      'Comfortable bedding',
+      'Cosy seating',
+      'Tea and coffee facilities',
     ],
-    imageSlug: 'room-pine-view',
-    alt: 'Premium guest room at Irman Luxury Hotel with tall upholstered headboard, writing desk, and window looking onto snow-dusted Srinagar pines',
+    imageSlug: 'room-snow-vista',
+    alt: 'Noor Room at Irman Luxury Hotel featuring warm ambient ceiling lighting, plush king-size bed, cosy seating chair, and scenic snow-view window',
   },
   {
-    id: 'room-view-timber',
-    title: 'Premium Room',
-    perspectiveLabel: 'Architectural Timber Ceiling View',
+    id: 'room-sukoon',
+    title: 'Sukoon Room',
+    perspectiveLabel: 'Peace & Tranquillity • King Room',
     description:
-      'Warm timber detailing paired with soft ambient bedside lighting, dedicated lounge seating, and refined finishes suited for leisure visitors and business travellers alike.',
+      'Sukoon means peace and tranquillity. These thoughtfully designed rooms combine contemporary elegance with a relaxing atmosphere. Featuring sophisticated interiors, premium bedding, a comfortable seating space and a large window offering scenic surroundings, they provide an ideal retreat after a long day.',
     highlights: [
-      'Comfortable accommodation',
-      'Warm ambient lighting & lounge seating',
-      'Central heating & complimentary Wi-Fi',
-    ],
-    imageSlug: 'room-timber-truss',
-    alt: 'Premium guest room featuring geometric wooden ceiling beams, warm wood flooring, patterned runner, and upholstered lounge armchairs',
-  },
-  {
-    id: 'room-view-contemporary',
-    title: 'Premium Room',
-    perspectiveLabel: 'Spacious Lounge & Desk View',
-    description:
-      'Calm contemporary interiors designed for effortless comfort whether arriving on an early flight, unwinding after exploring Kashmir, or staying on a brief airport transit.',
-    highlights: [
-      'Comfortable accommodation',
-      'Dedicated seating & desk space',
-      'Central heating & complimentary Wi-Fi',
+      'Premium interiors',
+      'Scenic window view',
+      'Spacious bedding',
+      'Relaxing ambience',
+      'Modern amenities',
     ],
     imageSlug: 'room-contemporary',
-    alt: 'Spacious contemporary premium guest room with upholstered headboard, recessed lighting, twin armchairs, round coffee table, and desk',
+    alt: 'Sukoon Room at Irman Luxury Hotel featuring contemporary interiors, plush bed, comfortable seating space, and tea and coffee counter',
+  },
+  {
+    id: 'room-aafiyat',
+    title: 'Aafiyat Suite',
+    perspectiveLabel: 'Wellbeing & Space • Premium Suite',
+    description:
+      'Aafiyat represents wellbeing, comfort and tranquillity. These premium suites offer a more spacious and distinctive experience, featuring beautiful wooden ceiling details, sophisticated furnishings, a king-size bed and a dedicated lounge area. Designed for guests seeking extra space, privacy and an elevated stay experience.',
+    highlights: [
+      'Spacious suite layout',
+      'Designer wooden interiors',
+      'Premium bedding',
+      'Dedicated lounge area',
+      'Contemporary amenities',
+    ],
+    imageSlug: 'room-timber-console',
+    alt: 'Aafiyat Suite at Irman Luxury Hotel showcasing designer wooden ceiling details, king-size bed, dedicated lounge area, and wall mirror',
   },
 ];
 
@@ -218,25 +244,25 @@ export const HOTEL_GALLERY_IMAGES: HotelImage[] = [
   {
     id: 'img-room-pine',
     slug: 'room-pine-view',
-    title: 'Premium Room — Scenic Window View',
+    title: 'Noor Room — Scenic Window View',
     caption: 'Bright guest room opening onto tranquil views of evergreen pines outside the window.',
-    alt: 'Premium guest room with full-height window overlooking snow-dusted evergreen trees in Srinagar',
+    alt: 'Noor Room with full-height window overlooking snow-dusted evergreen trees',
     category: 'Guest Rooms',
   },
   {
     id: 'img-room-timber-truss',
     slug: 'room-timber-truss',
-    title: 'Premium Room — Timber Ceiling Detail',
+    title: 'Aafiyat Suite — Timber Ceiling Detail',
     caption: 'Architectural wood-beam ceiling paired with warm flooring, bedside lamps, and comfortable seating.',
-    alt: 'Guest room featuring geometric wooden ceiling beams, warm wood floor, patterned bed runner, and twin armchairs',
+    alt: 'Aafiyat Suite featuring geometric wooden ceiling beams, warm wood floor, patterned bed runner, and twin armchairs',
     category: 'Guest Rooms',
   },
   {
     id: 'img-room-contemporary',
     slug: 'room-contemporary',
-    title: 'Premium Room — Contemporary Layout',
+    title: 'Sukoon Room — Contemporary Layout',
     caption: 'Generously proportioned bedroom featuring a padded headboard, sitting nook, and dedicated console desk.',
-    alt: 'Contemporary guest room with tall headboard, warm cove lighting, lounge chairs, and work desk',
+    alt: 'Sukoon Room with tall headboard, warm cove lighting, lounge chairs, and work desk',
     category: 'Guest Rooms',
   },
   {
@@ -267,33 +293,102 @@ export const HOTEL_GALLERY_IMAGES: HotelImage[] = [
   {
     id: 'img-room-snow-vista',
     slug: 'room-snow-vista',
-    title: 'Premium Room — Warm Cove Lighting',
-    caption: 'Soft recessed ceiling lighting creating a cozy retreat overlooking the surrounding Srinagar neighborhood.',
-    alt: 'Guest room with warm recessed ceiling illumination and panoramic window view of snowy rooftops and evergreens',
+    title: 'Noor Room — Warm Ambient Lighting',
+    caption: 'Soft recessed ceiling lighting creating a cozy retreat with plush king-size bedding and tea/coffee facilities.',
+    alt: 'Noor Room with warm recessed ceiling illumination and panoramic window view of snowy rooftops and evergreens',
     category: 'Guest Rooms',
   },
   {
     id: 'img-room-mirror-lounge',
     slug: 'room-mirror-lounge',
-    title: 'Premium Room — Dressing & Seating Area',
+    title: 'Sukoon Room — Dressing & Seating Area',
     caption: 'Refined organic-framed wall mirror and comfortable upholstered seating beside the bedside console.',
-    alt: 'Guest room corner showing full-length curved wood-framed mirror, white side table, and striped upholstered seating',
+    alt: 'Sukoon Room corner showing full-length curved wood-framed mirror, white side table, and striped upholstered seating',
     category: 'Guest Rooms',
   },
   {
     id: 'img-room-timber-console',
     slug: 'room-timber-console',
-    title: 'Premium Room — Desk & Console Angle',
-    caption: 'Full-length wall mirror, solid wood entrance door, television, and tea/coffee kettle station.',
-    alt: 'Wide perspective of timber-ceiling guest room showing wall mirror, doorway, mounted TV, and refreshment counter',
+    title: 'Aafiyat Suite — Lounge & Console Angle',
+    caption: 'Signature wooden ceiling, full-length wall mirror, solid wood entrance door, television, and refreshment counter.',
+    alt: 'Wide perspective of Aafiyat Suite showing wooden ceiling, wall mirror, doorway, mounted TV, and refreshment counter',
     category: 'Guest Rooms',
   },
   {
     id: 'img-room-timber-angle',
     slug: 'room-timber-angle',
-    title: 'Premium Room — Gabled Ceiling Perspective',
-    caption: 'Full interior view highlighting the bespoke geometric timber ceiling and quiet seating corner.',
-    alt: 'Alternate angle of timber-beam guest room showcasing full wood ceiling lattice, lounge chairs, and doorway',
+    title: 'Aafiyat Suite — Gabled Ceiling Perspective',
+    caption: 'Full interior view highlighting the bespoke geometric timber ceiling and quiet lounge corner.',
+    alt: 'Alternate angle of Aafiyat Suite showcasing full wood ceiling lattice, lounge chairs, and doorway',
     category: 'Guest Rooms',
+  },
+];
+
+export const GUEST_REVIEWS: GuestReview[] = [
+  {
+    id: 'review-anudev',
+    author: 'Anudev Am',
+    reviewerMeta: 'Local Guide · 119 reviews · 316 photos',
+    avatarSrc: '/images/reviews/reviewer-anudev.webp',
+    rating: 5,
+    relativeDate: '3 months ago',
+    text: "I'm from Kerala and stayed at this hotel for 5 days. The facilities were excellent, the food was delicious, and the staff were very polite and helpful. The room felt new, clean, and well maintained, and I received assistance from the staff whenever needed. During my 5-day stay, they served a variety of different dishes, and everything was of very good quality and tasty. I would strongly recommend this hotel to anyone visiting Srinagar. Another major advantage is its location—it's just a 10-minute drive from the airport, which makes it very convenient for travellers.",
+    categoryRatings: { rooms: 5, service: 5, location: 5 },
+  },
+  {
+    id: 'review-aziem',
+    author: 'Aziem Habib',
+    reviewerMeta: 'Local Guide · 15 reviews · 309 photos',
+    avatarSrc: '/images/reviews/reviewer-aziem.webp',
+    rating: 5,
+    relativeDate: '3 months ago',
+    stayContext: 'Friends · Business meeting',
+    text: 'Had a wonderful experience at Irman Luxury Hotel. The property is beautiful, luxurious, well-maintained, and offers excellent hospitality. The rooms were comfortable, the service was prompt, and the overall ambience made our stay truly memorable. A special mention to Mr. Zubair and Mr. Haziq for their exceptional hospitality, professionalism, and warm, personalized service. They went above and beyond to make sure everything was perfect throughout our stay. Highly recommended for anyone looking for a luxurious, comfortable, and memorable experience. Looking forward to visiting again!',
+    categoryRatings: { rooms: 5, service: 5, location: 5 },
+    highlights: ['Very comfortable bed', 'City view'],
+  },
+  {
+    id: 'review-khushi',
+    author: 'Khushi Nipanikar',
+    reviewerMeta: '10 reviews · 1 photo',
+    avatarSrc: '/images/reviews/reviewer-khushi.webp',
+    rating: 5,
+    relativeDate: '2 months ago',
+    stayContext: 'Holiday · Family',
+    text: 'I had a very pleasant and comfortable stay at the hotel. The overall experience was excellent, and the hospitality was warm and welcoming. The rooms were comfortable, the service was good, and the staff was always helpful and attentive. I would especially like to appreciate Nuzhat, Asmat, Zeeshan, Mishbah, Hajiz, Adil, Jawahar, and Zubair for their kind assistance and excellent service throughout my stay. Their friendly and professional approach made my experience even more comfortable. Thank you to the entire team for making my stay so pleasant. I would definitely be happy to visit again!',
+    categoryRatings: { rooms: 5, service: 5, location: 5 },
+    highlights: ['Child-friendly', 'Very comfortable bed'],
+  },
+  {
+    id: 'review-tanmay',
+    author: 'Tanmay Goel',
+    reviewerMeta: '4 reviews',
+    avatarSrc: '/images/reviews/reviewer-tanmay.webp',
+    rating: 5,
+    relativeDate: '2 weeks ago',
+    stayContext: 'Holiday · Family',
+    text: 'Great stay in this hotel, staff is very cooperative. Recommended to stay here, it is nearly 1 km from the airport.',
+    categoryRatings: { rooms: 5, service: 5, location: 5 },
+    highlights: ['Luxury', 'Child-friendly', 'Great value', 'High-tech'],
+  },
+  {
+    id: 'review-kuldeep',
+    author: 'Kuldeep Meena',
+    reviewerMeta: 'Local Guide · 6 reviews · 21 photos',
+    avatarSrc: '/images/reviews/reviewer-kuldeep.webp',
+    rating: 5,
+    relativeDate: '2 months ago',
+    text: 'Rooms are very good and staff is very helpful. Food served is very delicious. Someone coming to Srinagar must stay at Irman Luxury Hotel.',
+    categoryRatings: { rooms: 5, service: 5, location: 4 },
+  },
+  {
+    id: 'review-shyam',
+    author: 'Shyam Prakash',
+    reviewerMeta: '1 review',
+    avatarSrc: '/images/reviews/reviewer-shyam.webp',
+    rating: 4,
+    relativeDate: '3 months ago',
+    text: 'I stayed at this hotel for 5 days, and it was a wonderful experience. The facilities were excellent, and the staff were very friendly, polite, and well-behaved. The room and washroom were clean, comfortable, and well-maintained. The hotel has a peaceful and pleasant environment, making it a great choice for both families and couples. The food was also delicious and tasty, with a good variety of options. One of the highlights was the beautiful view from the windows, which made the stay even more enjoyable. Overall, I had a very comfortable and memorable stay. Highly recommended!',
+    categoryRatings: { rooms: 4, service: 4, location: 5 },
   },
 ];

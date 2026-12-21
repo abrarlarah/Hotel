@@ -2,6 +2,7 @@ import { MapPin, Phone } from 'lucide-react';
 import { HOTEL_INFO, NAV_LINKS } from '../data/hotelData';
 import { useClientOnlyValue } from '../hooks/useClientOnlyValue';
 import { OfficialLogo } from './OfficialLogo';
+import { VisitorCounter } from './VisitorCounter';
 
 /** Inlined at build time by next.config.ts, so the static HTML and first client render agree. */
 const BUILD_YEAR = Number(process.env.NEXT_PUBLIC_BUILD_YEAR) || new Date().getFullYear();
@@ -23,7 +24,7 @@ export function Footer() {
                   {HOTEL_INFO.name}
                 </p>
                 <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#D9BF92]">
-                  Humhama Heights • Srinagar
+                  AIRPORT AVENUE
                 </p>
               </div>
             </a>
@@ -82,10 +83,11 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#C5A46D]/20 pt-8 text-xs text-[#F8F6F0]/70 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#C5A46D]/20 pt-8 text-xs text-[#F8F6F0]/70 md:flex-row">
           <p>
             &copy; {currentYear} {HOTEL_INFO.displayName}. All rights reserved.
           </p>
+          <VisitorCounter />
           <p className="text-center tracking-wide text-[#D9BF92]/90">
             {HOTEL_INFO.brandStatement}
           </p>

@@ -51,7 +51,7 @@ export function Hero({ onContactClick }: HeroProps) {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-[#F8F6F0]/90 sm:text-lg md:text-xl">
-            Experience comfort, convenience and warm hospitality in the heart of Srinagar.
+            Experience comfort, convenience and warm hospitality.
           </p>
 
           {/* Primary & Secondary CTAs */}

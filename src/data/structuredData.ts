@@ -19,7 +19,9 @@ export function buildHotelStructuredData(siteUrl: string) {
       '/images/hotel-exterior.jpg',
       '/images/hotel-reception.jpg',
       '/images/hotel-restaurant.jpg',
-      '/images/room-pine-view.jpg',
+      '/images/room-snow-vista.jpg',
+      '/images/room-contemporary.jpg',
+      '/images/room-timber-console.jpg',
     ].map(absolute),
     address: {
       '@type': 'PostalAddress',
@@ -28,6 +30,12 @@ export function buildHotelStructuredData(siteUrl: string) {
       addressRegion: 'Jammu & Kashmir',
       addressCountry: 'IN',
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: HOTEL_INFO.coordinates.latitude,
+      longitude: HOTEL_INFO.coordinates.longitude,
+    },
+    hasMap: HOTEL_INFO.googleMapsDirectionsUrl,
     amenityFeature: [
       '24 Premium Guest Rooms',
       'Central Heating System',

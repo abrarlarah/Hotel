@@ -12,6 +12,7 @@ import { Header } from './Header';
 import { Hero } from './Hero';
 import { Lightbox } from './Lightbox';
 import { Location } from './Location';
+import { Reviews } from './Reviews';
 import { Rooms } from './Rooms';
 import { HOTEL_GALLERY_IMAGES, type HotelImage } from '../data/hotelData';
 
@@ -95,6 +96,7 @@ export function HomePage() {
           />
           <Amenities />
           <Gallery onOpenLightbox={handleOpenLightbox} />
+          <Reviews />
           <Location />
           <CallToAction onEnquireClick={() => scrollToContact('Enquiry about staying at Irman Luxury Hotel.')} />
           <Contact prefilledMessage={prefilledMessage} nameInputRef={contactNameRef} />

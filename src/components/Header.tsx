@@ -77,7 +77,7 @@ export function Header({ onBookStay }: HeaderProps) {
     >
       <div
         ref={headerBarRef}
-        className="relative z-50 mx-auto flex max-w-7xl items-center justify-between bg-[#F8F6F0] px-4 py-2.5 sm:px-6 lg:px-8"
+        className="relative z-50 mx-auto flex max-w-7xl items-center justify-between gap-4 bg-[#F8F6F0] px-4 py-2.5 sm:px-6 lg:gap-5 lg:px-8 xl:gap-8"
       >
         {/* Brand Identity (Transparent Official Logo on Warm Ivory) */}
         <a
@@ -88,23 +88,23 @@ export function Header({ onBookStay }: HeaderProps) {
         >
           <OfficialLogo variant="dark" size="header" className="group-hover:scale-[1.02]" />
           <div className="hidden flex-col border-l border-[#C5A46D]/45 pl-3 whitespace-nowrap sm:flex">
-            <span className="font-display text-xs font-semibold tracking-[0.14em] text-[#173D35] xl:text-sm">
-              LUXURY HOTEL
+            <span className="font-display text-xs font-semibold tracking-[0.11em] text-[#173D35] 2xl:text-sm">
+              {HOTEL_INFO.name}
             </span>
-            <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#8C6E3B]">
-              Srinagar • Airport Avenue
+            <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#8C6E3B]">
+              AIRPORT AVENUE
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-4 lg:flex xl:gap-6">
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-3 lg:flex xl:gap-4 2xl:gap-6">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="relative whitespace-nowrap py-1 text-xs font-medium tracking-wide text-[#173D35] transition-colors hover:text-[#8C6E3B] after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#C5A46D] after:transition-all after:duration-300 hover:after:w-full xl:text-[13px]"
+              className="relative whitespace-nowrap py-1 text-xs font-medium tracking-wide text-[#173D35] transition-colors hover:text-[#8C6E3B] after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#C5A46D] after:transition-all after:duration-300 hover:after:w-full 2xl:text-[13px]"
             >
               {link.label}
             </a>
@@ -112,10 +112,10 @@ export function Header({ onBookStay }: HeaderProps) {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden shrink-0 items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3.5 lg:flex xl:gap-4">
           <a
             href={HOTEL_INFO.telephoneHref}
-            className="hidden items-center gap-1.5 whitespace-nowrap text-xs font-semibold tracking-wider text-[#173D35] transition-colors hover:text-[#8C6E3B] xl:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap text-xs font-semibold tracking-wide text-[#173D35] transition-colors hover:text-[#8C6E3B] xl:inline-flex"
             aria-label={`Call ${HOTEL_INFO.displayName} at ${HOTEL_INFO.telephoneDisplay}`}
           >
             <Phone className="h-3.5 w-3.5 text-[#8C6E3B]" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function Header({ onBookStay }: HeaderProps) {
           <button
             type="button"
             onClick={onBookStay}
-            className="cursor-pointer whitespace-nowrap rounded-sm bg-[#C5A46D] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#173D35] shadow-sm transition-all duration-300 hover:bg-[#D9BF92] hover:shadow-md active:scale-[0.98] xl:px-5"
+            className="cursor-pointer whitespace-nowrap rounded-sm bg-[#C5A46D] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-[#173D35] shadow-sm transition-all duration-300 hover:bg-[#D9BF92] hover:shadow-md active:scale-[0.98] xl:px-4 xl:py-2.5 xl:text-xs"
           >
             Book Your Stay
           </button>
