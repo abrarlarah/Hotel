@@ -114,7 +114,7 @@ export function Location() {
           <Reveal delay={0.12} className="lg:col-span-7">
             <div className="flex h-full min-h-[380px] flex-col overflow-hidden rounded-sm border border-[#C5A46D]/40 bg-white shadow-md sm:min-h-[460px]">
               <iframe
-                title="Google Map showing Humhama Heights, Airport Avenue, Budgam, Jammu & Kashmir"
+                title="Google Map showing Irman Luxury Hotel at Humhama Heights, Airport Avenue, Budgam"
                 src={HOTEL_INFO.googleMapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -122,7 +122,7 @@ export function Location() {
               />
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#C5A46D]/25 bg-white px-5 py-3 text-xs text-[#52524E]">
                 <span>
-                  Centered on verified address: <strong className="text-[#173D35]">Humhama Heights, Airport Avenue, Budgam</strong>
+                  Exact hotel location: <strong className="text-[#173D35]">Humhama Heights, Airport Avenue, Budgam</strong>
                 </span>
                 <a
                   href={HOTEL_INFO.googleMapsDirectionsUrl}

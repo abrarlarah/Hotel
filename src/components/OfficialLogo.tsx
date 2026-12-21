@@ -27,7 +27,7 @@ export function OfficialLogo({
       ? 'h-14 sm:h-16'
       : size === 'page'
         ? 'h-14'
-        : 'h-10 sm:h-11';
+        : 'h-9 sm:h-10';
 
   return (
     <Image

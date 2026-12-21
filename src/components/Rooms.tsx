@@ -80,7 +80,7 @@ export function Rooms({ onEnquireRooms, onInspectPhoto }: RoomsProps) {
                       type="button"
                       onClick={() =>
                         onEnquireRooms(
-                          `Enquiry regarding availability for a Premium Room at Irman Luxury Hotel.`
+                          `Enquiry regarding availability for the ${card.title} at Irman Luxury Hotel.`
                         )
                       }
                       className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#173D35] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#F8F6F0] transition-colors duration-300 hover:bg-[#1F4E44]"

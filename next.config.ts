@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
   // Same defaults as create-next-app for this Next.js version.
   cacheComponents: true,
   partialPrefetching: true,
+  // Windows local builds block child-process loopback sockets in this environment;
+  // keep Linux/CI builds on the default runtime strategy.
+  ...(process.platform === 'win32'
+    ? { experimental: { turbopackPluginRuntimeStrategy: 'workerThreads' as const } }
+    : {}),
 
   poweredByHeader: false,
 
